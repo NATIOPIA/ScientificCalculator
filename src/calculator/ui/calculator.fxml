@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="calculator.CalculatorController"
+      spacing="10" alignment="CENTER">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- ===== Top Menu ===== -->
+    <MenuBar>
+        <Menu text="Modules">
+            <MenuItem text="Calculator" onAction="#showCalculator"/>
+            <MenuItem text="Unit Converter" onAction="#showUnitConverter"/>
+        </Menu>
+        <Menu text="Theme">
+            <MenuItem text="Dark Theme" onAction="#setDarkTheme"/>
+            <MenuItem text="Light Theme" onAction="#setLightTheme"/>
+        </Menu>
+    </MenuBar>
+
+    <!-- ===== Display ===== -->
+    <TextField fx:id="display" editable="false" prefHeight="60" styleClass="display-field"/>
+
+    <!-- ===== Buttons Layout ===== -->
+    <GridPane hgap="10" vgap="10" alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+            <ColumnConstraints percentWidth="20"/>
+        </columnConstraints>
+
+        <!-- Row 0: Scientific -->
+        <Button text="sin" onAction="#operatorPressed" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Button text="cos" onAction="#operatorPressed" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Button text="tan" onAction="#operatorPressed" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <Button text="ln"  onAction="#operatorPressed" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+        <Button text="log" onAction="#operatorPressed" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+
+        <!-- Row 1 -->
+        <Button text="7" onAction="#numberPressed" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Button text="8" onAction="#numberPressed" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Button text="9" onAction="#numberPressed" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <Button text="/" onAction="#operatorPressed" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+        <Button text="^" onAction="#operatorPressed" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
+
+        <!-- Row 2 -->
+        <Button text="4" onAction="#numberPressed" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Button text="5" onAction="#numberPressed" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Button text="6" onAction="#numberPressed" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <Button text="*" onAction="#operatorPressed" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        <Button text="exp" onAction="#operatorPressed" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
+
+        <!-- Row 3 -->
+        <Button text="1" onAction="#numberPressed" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Button text="2" onAction="#numberPressed" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Button text="3" onAction="#numberPressed" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+        <Button text="-" onAction="#operatorPressed" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+        <Button text="(" onAction="#operatorPressed" GridPane.rowIndex="3" GridPane.columnIndex="4"/>
+
+        <!-- Row 4 -->
+        <Button text="0" onAction="#numberPressed" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Button text="." onAction="#numberPressed" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Button text="=" onAction="#calculate" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+        <Button text="+" onAction="#operatorPressed" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+        <Button text=")" onAction="#operatorPressed" GridPane.rowIndex="4" GridPane.columnIndex="4"/>
+    </GridPane>
+
+    <!-- ===== CLEAR BUTTON (C) ===== -->
+    <HBox alignment="BOTTOM_RIGHT" prefHeight="100" prefWidth="450" spacing="10">
+        <Region fx:id="spacer" HBox.hgrow="ALWAYS"/>
+        <Button text="C"
+                onAction="#clearDisplay"
+                style="-fx-background-color: #ff1744; -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"
+                prefWidth="112"
+                prefHeight="100"
+                maxWidth="112"
+                maxHeight="100"/>
+    </HBox>
+</VBox>

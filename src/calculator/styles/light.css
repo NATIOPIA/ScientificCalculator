@@ -1,0 +1,42 @@
+/* Light theme file (used when user selects Light Theme) */
+
+.root {
+    -fx-background-color: linear-gradient(to bottom, #f4f4f4, #ffffff);
+}
+
+.display-field {
+    font-size: 28px;
+    font-weight: bold;
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f1f1f1);
+    -fx-alignment: center-right;
+    -fx-padding: 10;
+    -fx-border-color: #007acc;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,122,204,0.3), 10, 0, 0, 0);
+}
+
+.button {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-min-width: 60;
+    -fx-min-height: 60;
+    -fx-cursor: hand;
+    -fx-text-fill: #000;
+    -fx-background-color: linear-gradient(to bottom, #e0e0e0, #cfcfcf);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 0);
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #d9eaff, #b3d9ff);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,122,204,0.5), 8, 0, 0, 0);
+}
+
+.button:pressed {
+    -fx-translate-y: 2;
+    -fx-background-color: linear-gradient(to bottom, #a7c8ff, #91b8ff);
+}

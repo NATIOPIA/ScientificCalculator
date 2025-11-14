@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="calculator.UnitConverterController"
+      spacing="10" alignment="CENTER">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- ===== MENU BAR ===== -->
+    <MenuBar>
+        <Menu text="Modules">
+            <MenuItem text="Calculator" onAction="#showCalculator"/>
+            <MenuItem text="Unit Converter" onAction="#showUnitConverter"/>
+        </Menu>
+        <Menu text="Theme">
+            <MenuItem text="Dark Theme" onAction="#setDarkTheme"/>
+            <MenuItem text="Light Theme" onAction="#setLightTheme"/>
+        </Menu>
+    </MenuBar>
+
+    <!-- ===== TITLE ===== -->
+    <Label text="Unit Converter" style="-fx-font-size: 24px; -fx-text-fill: #00e5ff;"/>
+
+    <!-- ===== INPUT AREA ===== -->
+    <HBox spacing="10">
+        <TextField fx:id="inputField" promptText="Enter value" />
+        <ComboBox fx:id="fromUnit" prefWidth="120" />
+        <ComboBox fx:id="toUnit" prefWidth="120" />
+    </HBox>
+
+    <!-- ===== ACTION BUTTONS ===== -->
+    <Button text="Convert"
+            onAction="#convert"
+            style="-fx-background-color:#00e5ff;-fx-text-fill:#000;"/>
+
+    <TextField fx:id="resultField"
+               editable="false"
+               promptText="Result"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-alignment: center;"/>
+
+    <Button text="Copy to Clipboard"
+            onAction="#copyToClipboard"
+            style="-fx-background-color:#ff9800;-fx-text-fill:#fff;"/>
+</VBox>
